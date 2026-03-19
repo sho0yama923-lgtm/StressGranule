@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stress-granule"
+version = "0.2.0"
+description = "LoG ベースで蛍光画像中の細胞内輝点を検出する Python ツール。"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26,<2.4",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "scipy>=1.11",
+  "scikit-image>=0.22",
+]
+
+[project.optional-dependencies]
+cellpose = [
+  "cellpose==2.2.3",
+]
+test = [
+  "pytest>=8.3",
+]
+
+[project.scripts]
+stress-granule = "stress_granule.cli:main"
+stress-granule-hmaxima = "stress_granule.pipeline_hmaxima:main"
+stress-granule-cellpose = "stress_granule.cellpose_masks:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stress_granule"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

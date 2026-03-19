@@ -1,0 +1,10 @@
+.venv/
+.uv-cache/
+.pytest_cache/
+pytest-cache-files-*/
+.tmp/
+.tmp_pytest_run*/
+__pycache__/
+*.pyc
+results/
+masks/
